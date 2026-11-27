@@ -230,6 +230,69 @@
       text-transform: uppercase;
     }
 
+
+    /* PROGRAMACAO DIARIA */
+    .programacao-diaria {
+      margin-top: 22px;
+      padding: 18px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+    }
+    .programacao-diaria-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .programacao-diaria-header h3 { margin: 0; font-size: 1em; }
+    .programacao-diaria-header input { width: auto; }
+    .chart-diario-scroll { overflow-x: auto; padding: 8px 2px 12px; }
+    .chart-diario {
+      display: flex;
+      align-items: flex-end;
+      gap: 7px;
+      height: 190px;
+      min-width: 720px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .chart-diario-bar-wrap {
+      flex: 1;
+      min-width: 18px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .chart-diario-bar {
+      width: 100%;
+      max-width: 24px;
+      background: var(--accent-purple);
+      border-radius: 4px 4px 0 0;
+      min-height: 2px;
+    }
+    .chart-diario-label { color: var(--text-muted); font-size: 0.68em; margin-top: 5px; }
+    .resumo-diario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .resumo-diario-dia {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--card-border);
+      border-radius: 7px;
+      padding: 8px;
+      font-size: 0.75em;
+      text-align: center;
+    }
+    .resumo-diario-dia strong { display: block; margin-top: 3px; color: var(--accent-yellow); }
+    .resumo-diario-dia.sem-pagamento strong { color: var(--text-muted); }
+    .total-diario { color: var(--accent-yellow); font-weight: 700; margin: 8px 0 0; }
+
     /* CONTAINERS */
     .box {
       background: var(--card-bg);
@@ -718,6 +781,20 @@
         class="projecao-grid"
         id="container-projecao">
       </div>
+
+      <div class="programacao-diaria">
+        <div class="programacao-diaria-header">
+          <h3>📆 Programação de pagamentos por dia</h3>
+          <label style="margin:0;display:flex;align-items:center;gap:8px;">
+            Mês:
+            <input type="month" id="filtro-mes-diario" onchange="renderizarProgramacaoDiaria()">
+          </label>
+        </div>
+        <p class="total-diario" id="total-programacao-diaria">Total pendente do mês: R$ 0,00</p>
+        <div class="chart-diario-scroll"><div class="chart-diario" id="chart-programacao-diaria"></div></div>
+        <div class="resumo-diario-grid" id="resumo-programacao-diaria"></div>
+      </div>
+
 
     </div>
 
@@ -1488,6 +1565,8 @@
     document.getElementById(
       't-primeiro-vencimento'
     ).value = mesAnoAtualStr;
+
+    document.getElementById('filtro-mes-diario').value = mesAnoAtualStr;
 
     document.getElementById(
       'filtro-mes-vencimento'
@@ -2692,7 +2771,8 @@
                 R$ ${disp.toLocaleString(
                   'pt-BR',
                   {
-                    minimumFractionDigits: 2
+                    minimumFractionDigits: 2,
+            maximumFractionDigits: 2
                   }
                 )}
               </p>
@@ -2703,7 +2783,8 @@
                 R$ ${c.comprometido.toLocaleString(
                   'pt-BR',
                   {
-                    minimumFractionDigits: 2
+                    minimumFractionDigits: 2,
+            maximumFractionDigits: 2
                   }
                 )}
 
@@ -2777,7 +2858,8 @@
               R$ ${m.valor.toLocaleString(
                 'pt-BR',
                 {
-                  minimumFractionDigits: 2
+                  minimumFractionDigits: 2,
+            maximumFractionDigits: 2
                 }
               )}
             </strong>
@@ -2861,7 +2943,8 @@
         `R$ ${disponivelGlobal.toLocaleString(
           'pt-BR',
           {
-            minimumFractionDigits: 2
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
           }
         )}`;
 
@@ -2872,7 +2955,8 @@
           limiteGlobalTotal.toLocaleString(
             'pt-BR',
             {
-              minimumFractionDigits: 2
+              minimumFractionDigits: 2,
+            maximumFractionDigits: 2
             }
           )
         }`;
@@ -2902,7 +2986,8 @@
             disponivelFiltro.toLocaleString(
               'pt-BR',
               {
-                minimumFractionDigits: 2
+                minimumFractionDigits: 2,
+            maximumFractionDigits: 2
               }
             )
           }`;
@@ -2914,7 +2999,8 @@
             limiteCartaoFiltro.toLocaleString(
               'pt-BR',
               {
-                minimumFractionDigits: 2
+                minimumFractionDigits: 2,
+            maximumFractionDigits: 2
               }
             )
           }`;
@@ -2933,7 +3019,8 @@
             disponivelGlobal.toLocaleString(
               'pt-BR',
               {
-                minimumFractionDigits: 2
+                minimumFractionDigits: 2,
+            maximumFractionDigits: 2
               }
             )
           }`;
@@ -2945,7 +3032,8 @@
             limiteGlobalTotal.toLocaleString(
               'pt-BR',
               {
-                minimumFractionDigits: 2
+                minimumFractionDigits: 2,
+            maximumFractionDigits: 2
               }
             )
           }`;
@@ -2959,7 +3047,8 @@
           faturaMesAtualSum.toLocaleString(
             'pt-BR',
             {
-              minimumFractionDigits: 2
+              minimumFractionDigits: 2,
+            maximumFractionDigits: 2
             }
           )
         }`;
@@ -3017,8 +3106,50 @@
 
 
       renderizarTabela();
+      renderizarProgramacaoDiaria();
 
       atualizarBotoesPeriodo();
+    }
+
+
+    /* =====================================================
+       PROGRAMACAO DIARIA (NOVO GRAFICO, INDEPENDENTE DO RESTO)
+       ===================================================== */
+    function renderizarProgramacaoDiaria() {
+      const mesSelecionado = document.getElementById('filtro-mes-diario').value;
+      if (!mesSelecionado) return;
+      const [ano, mes] = mesSelecionado.split('-').map(Number);
+      const diasNoMes = new Date(ano, mes, 0).getDate();
+      const porDia = Array(diasNoMes).fill(0);
+      const cartaoFiltro = document.getElementById('filtro-cartao').value;
+      const tipoFiltro = document.getElementById('filtro-tipo').value;
+
+      dadosTransacoesCache.forEach(t => {
+        if (t.Status) return; // exibe somente o que ainda falta pagar
+        if (cartaoFiltro !== 'TODOS' && t.Cartao !== cartaoFiltro) return;
+        if (tipoFiltro !== 'TODOS' && (t.Tipo || 'CARTAO') !== tipoFiltro) return;
+        const venc = t.Vencimento || t.Data;
+        if (!venc || venc.substring(0, 7) !== mesSelecionado) return;
+        const dia = Number(venc.substring(8, 10));
+        if (dia >= 1 && dia <= diasNoMes) porDia[dia - 1] += Number(t.Valor) || 0;
+      });
+
+      const total = porDia.reduce((sum, value) => sum + value, 0);
+      const maiorValor = Math.max(...porDia, 1);
+      document.getElementById('total-programacao-diaria').textContent =
+        `Total pendente do mês: R$ ${total.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      const grafico = document.getElementById('chart-programacao-diaria');
+      const resumo = document.getElementById('resumo-programacao-diaria');
+      grafico.innerHTML = '';
+      resumo.innerHTML = '';
+      porDia.forEach((valor, index) => {
+        const dia = index + 1;
+        const altura = valor > 0 ? Math.max(4, (valor / maiorValor) * 100) : 2;
+        grafico.innerHTML += `<div class="chart-diario-bar-wrap" title="Dia ${dia}: R$ ${valor.toFixed(2)}">
+          <div class="chart-diario-bar" style="height:${altura}%;opacity:${valor > 0 ? 1 : 0.25}"></div>
+          <span class="chart-diario-label">${dia}</span></div>`;
+        resumo.innerHTML += `<div class="resumo-diario-dia ${valor === 0 ? 'sem-pagamento' : ''}">Dia ${String(dia).padStart(2, '0')}<strong>R$ ${valor.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></div>`;
+      });
     }
 
 
@@ -3253,7 +3384,8 @@
                 R$ ${valor.toLocaleString(
                   'pt-BR',
                   {
-                    minimumFractionDigits: 2
+                    minimumFractionDigits: 2,
+            maximumFractionDigits: 2
                   }
                 )}
 
@@ -3329,7 +3461,8 @@
           totalSomaExibido.toLocaleString(
             'pt-BR',
             {
-              minimumFractionDigits: 2
+              minimumFractionDigits: 2,
+            maximumFractionDigits: 2
             }
           )
         }`;
@@ -3478,7 +3611,8 @@
         `R$ ${soma.toLocaleString(
           'pt-BR',
           {
-            minimumFractionDigits: 2
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
           }
         )}`;
     }
@@ -3522,7 +3656,8 @@
           `Valor Total: R$ ${soma.toLocaleString(
             'pt-BR',
             {
-              minimumFractionDigits: 2
+              minimumFractionDigits: 2,
+            maximumFractionDigits: 2
             }
           )}`
         );
